@@ -32,7 +32,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'รายชื่อผู้ใช้งาน'),
     );
   }
 }
@@ -82,23 +82,22 @@ class _MyHomePageState extends State<MyHomePage> {
             itemBuilder: (context, index) {
               final user = users[index];
               return Container(
+                width: double.infinity,
                 child: Row(
                   children: [
-                    Image.network(user.avatar, width: 50),
-                    SizedBox(width: 20),
+                    SizedBox(width: 20,),
+                    Image.network(user.avatar, width: 100),
                     Container(
+                      padding: EdgeInsets.all(20),
                       child: Column(
                         children: [
-                          Text(user.name),
-                          Text(user.birthday),
-                          Text(user.age.toString()),
+                          Text("ชื่อ:"+user.name ,style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
+                          Text("วัดเกิด:"+user.birthday,style: TextStyle(fontSize: 16),),
+                          Text("อายุ:"+user.age.toString(),style: TextStyle(fontSize: 16),),
+                          Text("เมือง:"+user.city,style: TextStyle(fontSize: 16),)
                         ],
                       ),
-                    ),SizedBox(width: 20,),
-                    Container(child: Column(children: [
-                      Text(user.city)
-                    ],
-                    ),)
+                    ),
                   ],
                 ),
               );
